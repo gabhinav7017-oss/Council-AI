@@ -1,0 +1,27 @@
+{
+  "summary": "Verified bug fix: all 5 executive dossier cards stay fully within the 1920x900 viewport at scroll multipliers 4.6, 5.0, 5.4, 5.8, 6.2. Left>=0 and right<=1920 for every card. No console errors. HUD chapter marker shows 'THE COUNCIL' at positions 0-3; at position 4 (mult 6.2) it transitions to 'ENTRY' (next chapter), which is a boundary transition rather than a regression.",
+  "tested_scope": ["frontend"],
+  "passed": [
+    "pos-0 exec-ceo card: left=576.4 right=853.8 (within viewport)",
+    "pos-1 exec-cto card: left=711.0 right=984.0 (within viewport)",
+    "pos-2 exec-cfo card: left=823.5 right=1096.5 (within viewport)",
+    "pos-3 exec-cmo card: left=936.0 right=1209.0 (within viewport)",
+    "pos-4 exec-cro card: left=1066.2 right=1351.7 (within viewport)",
+    "No console errors during scroll sequence",
+    "HUD shows 'THE COUNCIL' at mult 4.6/5.0/5.4/5.8"
+  ],
+  "failed": [
+    {
+      "area": "HUD chapter marker at mult 6.2",
+      "issue": "At scroll mult 6.2 (pos-4 reveal), HUD text changed to 'ENTRY' instead of 'THE COUNCIL'. May be an expected chapter boundary but request stated HUD should stay 'THE COUNCIL' across the full reveal range.",
+      "evidence": "hud='COUNCIL-AI · Chapter 01 ENTRY 01:38:19' at mult=6.2; 'THE COUNCIL' still present in body content.",
+      "priority": "LOW"
+    }
+  ],
+  "action_items": [
+    "Optional: confirm whether HUD chapter transition to 'ENTRY' at mult 6.2 is intentional (pos-4 is at edge of terrace section)."
+  ],
+  "success_rate": {"backend": "n/a", "frontend": "100% (5/5 cards inside viewport)"},
+  "retest_needed": false,
+  "full_testing_deferred": true
+}

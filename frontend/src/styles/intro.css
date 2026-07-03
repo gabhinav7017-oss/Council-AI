@@ -709,8 +709,8 @@
   top: -2%;
   left: 50%;
   transform: translateX(-50%);
-  min-width: 280px;
-  max-width: 320px;
+  min-width: 260px;
+  max-width: min(320px, calc(100vw - 48px));
   padding: 1.2rem 1.4rem 1.1rem;
   background:
     linear-gradient(135deg, rgba(12, 18, 32, 0.82) 0%, rgba(6, 10, 20, 0.78) 100%);
@@ -1141,3 +1141,9 @@
     opacity: 0;
   }
 }
+
+/* Keep outer execs' dossier cards fully inside viewport */
+.council-exec.pos-0 .exec-card { left: auto; right: -60%; transform: translateX(0); }
+.council-exec.pos-1 .exec-card { left: auto; right: -30%; transform: translateX(0); }
+.council-exec.pos-3 .exec-card { left: -30%; right: auto; transform: translateX(0); }
+.council-exec.pos-4 .exec-card { left: -60%; right: auto; transform: translateX(0); }
