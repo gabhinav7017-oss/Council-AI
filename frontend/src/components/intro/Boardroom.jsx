@@ -24,8 +24,9 @@ const Boardroom = forwardRef(function Boardroom(
       <img src={boardroomImg} alt="" draggable={false} />
       <div className="scene-tint scene-tint--boardroom" />
 
-      {/* Walking executives — take their seats */}
-      <div className="boardroom-walkers">
+      {/* Walking executives — HIDDEN because the new boardroom image already
+          has all 5 executives seated. Kept in DOM for timeline compatibility. */}
+      <div className="boardroom-walkers" style={{ display: "none" }}>
         {EXECUTIVES.map((exec, i) => {
           const seat = SEATS[i];
           return (

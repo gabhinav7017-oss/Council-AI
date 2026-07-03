@@ -830,7 +830,7 @@
 
 .boardroom-logo {
   position: absolute;
-  top: 20%;
+  top: 32%;
   left: 50%;
   transform: translate(-50%, -50%) scale(0.9);
   font-family: "Unbounded", sans-serif;
