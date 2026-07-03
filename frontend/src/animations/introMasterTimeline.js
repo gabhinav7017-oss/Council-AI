@@ -224,6 +224,8 @@ export function buildIntroTimeline(refs) {
   tl.to(doorRightRef.current, { x: "110%", duration: 8, ease: "power2.inOut" }, 72);
   tl.to(doorSeamRef.current, { opacity: 0, duration: 3 }, 76);
   tl.to(shot05Ref.current, { scale: 1.75, opacity: 0, duration: 8 }, 74);
+  // Fully hide the doors layer once they've slid off — prevents ghosted outline over the lobby
+  tl.to(doorsRef.current, { opacity: 0, duration: 2 }, 80);
 
   // ===== 72-80  LOBBY travel ================================================
   tl.to(lobbySceneRef.current, { opacity: 1, scale: 1.05, duration: 8 }, 76);

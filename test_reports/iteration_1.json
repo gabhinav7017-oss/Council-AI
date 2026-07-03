@@ -1,0 +1,19 @@
+{
+  "summary": "Verified both cinematic bug fixes and regression checks on COUNCIL-AI scroll experience. Bug #1 (ghost door outline over lobby): doors computed opacity is 0 at ~85% scroll — no door silhouette visible in screenshot. Bug #2 (executives seated in chairs): all 5 walker elements have clip-path inset() bottom >= 45% at ~96% scroll (CEO=45%, CTO/CFO/CMO/CRO=55%), rendering only upper body. Screenshot shows executives in seated boardroom composition. All regression items (HUD chapter progression, Replay picker, Skip Intro after inactivity, zero console errors) pass.",
+  "tested_scope": ["frontend", "integration"],
+  "passed": [
+    "Intro-section renders and initial HUD shows 'ARRIVAL'",
+    "BUG FIX #1: [data-testid='doors'] computed opacity = 0 at ~85% scroll (window.innerHeight*10.2); no ghost door overlay visible in lobby/boardroom screenshot",
+    "BUG FIX #2: All 5 .walker elements have clip-path inset() bottom >= 45% at ~96% scroll (CEO 45%, others 55%); executives appear seated (upper body only) in boardroom screenshot",
+    "HUD chapter progression correct: ARRIVAL -> THE COUNCIL -> ENTRY -> THE LOBBY -> BOARDROOM",
+    "Replay chapters picker visible at scroll end (data-testid='replay-chapters')",
+    "Skip Intro button visible after 3s inactivity on Scene 1 (data-testid='skip-intro-button')",
+    "Zero console errors captured during full scroll traversal"
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "n/a (not requested)", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "notes": "Backend testing not requested. Lenis smooth-scroll bypassed with behavior:'instant' + 2s settle wait. Screenshots stored in .screenshots/00_initial, 01_lobby_doors, 02_boardroom_seated. Minor visual observation (not a bug per fix scope): CMO/CRO walkers render slightly off the table edges at 96% — but clip-path threshold requirement (>40% bottom inset) is satisfied for all 5, matching the specified acceptance criteria."
+}

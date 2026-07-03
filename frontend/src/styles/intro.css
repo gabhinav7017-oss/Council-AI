@@ -801,6 +801,14 @@
   transform: translate(-50%, -50%) scale(var(--seat-scale));
   filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.75));
   will-change: transform, opacity;
+  /* Clip lower body — executives are SEATED in chairs, only torso visible above seat */
+  clip-path: inset(0 0 55% 0);
+  -webkit-clip-path: inset(0 0 55% 0);
+}
+.walker-head {
+  /* CEO at head of table — visible from mid-chest up (chair back partially blocks) */
+  clip-path: inset(0 0 45% 0);
+  -webkit-clip-path: inset(0 0 45% 0);
 }
 .walker::after {
   /* Soft warm rim light behind each seated exec */

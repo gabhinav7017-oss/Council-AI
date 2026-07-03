@@ -4,19 +4,15 @@ import boardroomImg from "../../assets/interior/boardroom.png";
 
 /**
  * Boardroom — final scene.
- * Seating arrangement based on user's reference image:
- *   - CEO at head of table (far, front-facing, framed by the big screen)
- *   - CFO seated left-mid, CRO seated right-mid
- *   - CTO seated front-left, CMO seated front-right
- * All five characters face the camera in a symmetric conference formation.
+ * Seating arrangement based on user's reference: executives are actually SEATED
+ * in the leather chairs, torso above chair back, cut off by clip-path at seat level.
  */
 const SEATS = [
-  // [ceo, cto, cfo, cmo, cro]  — order matches EXECUTIVES export
-  { key: "ceo", x: 50, y: 40, scale: 0.55, side: "head"  },  // CEO — head of table
-  { key: "cto", x: 15, y: 78, scale: 1.15, side: "left"  },  // CTO — front-left
-  { key: "cfo", x: 30, y: 55, scale: 0.78, side: "left"  },  // CFO — mid-left
-  { key: "cmo", x: 85, y: 78, scale: 1.15, side: "right" },  // CMO — front-right
-  { key: "cro", x: 70, y: 55, scale: 0.78, side: "right" },  // CRO — mid-right
+  { key: "ceo", x: 50, y: 46, scale: 0.48, side: "head"  },  // CEO — head of table (perspective-small)
+  { key: "cto", x: 18, y: 66, scale: 0.85, side: "left"  },  // CTO — front-left, seated
+  { key: "cfo", x: 32, y: 60, scale: 0.60, side: "left"  },  // CFO — mid-left, seated
+  { key: "cmo", x: 82, y: 66, scale: 0.85, side: "right" },  // CMO — front-right, seated
+  { key: "cro", x: 68, y: 60, scale: 0.60, side: "right" },  // CRO — mid-right, seated
 ];
 
 const Boardroom = forwardRef(function Boardroom(
