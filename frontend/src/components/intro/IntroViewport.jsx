@@ -29,6 +29,7 @@ const IntroViewport = forwardRef(function IntroViewport(props, _ref) {
     blackoutRef,
     councilRef, execItemRefs, execCardRefs, execSpotRefs,
     walkerRefs, boardroomLogoRef, boardroomPromptRef,
+    cardHostRef,
   } = props;
 
   return (
@@ -62,12 +63,22 @@ const IntroViewport = forwardRef(function IntroViewport(props, _ref) {
       {/* Doors */}
       <Doors ref={doorsRef} leftRef={doorLeftRef} rightRef={doorRightRef} seamRef={doorSeamRef} />
 
+      {/* Portal host for dossier cards — sits above the transformed council
+          layer so cards escape the parent transform and stay viewport-relative. */}
+      <div
+        className="exec-card-host"
+        ref={cardHostRef}
+        data-testid="exec-card-host"
+        aria-hidden="true"
+      />
+
       {/* Travelling council silhouettes (Scenes 1 → terrace) */}
       <TravellingCouncil
         groupRef={councilRef}
         itemRefs={execItemRefs}
         cardRefs={execCardRefs}
         spotlightRefs={execSpotRefs}
+        cardHostRef={cardHostRef}
       />
 
       {/* Welcome overlay */}

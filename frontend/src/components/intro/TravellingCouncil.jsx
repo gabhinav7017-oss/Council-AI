@@ -1,4 +1,5 @@
-import React, { forwardRef } from "react";
+import React, { forwardRef, useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 
 import ceoImg   from "../../assets/characters/CEO.png";
 import cfoImg   from "../../assets/characters/CFO.png";
@@ -9,7 +10,6 @@ import risk     from "../../assets/characters/Risk_advisor.png";
 /**
  * EXECUTIVES — 5 real character portraits provided by the user.
  * Mapped to executive roles + signature accent colors.
- * The `img` is a voxel/Minecraft-style 3D render with transparent bg.
  */
 export const EXECUTIVES = [
   { id: "ceo", name: "Aura Vekkar",    role: "Chief Executive",       domain: "Strategy · Vision · Decision",   signature: "#f2c98a", img: ceoImg  },
@@ -21,13 +21,21 @@ export const EXECUTIVES = [
 
 /**
  * TravellingCouncil — 5 executives ride with the camera from Scene 1 to terrace.
- * During travel they're dimmed (via CSS filter set by GSAP timeline). On Shot_04
- * the Star-Trek reveal brightens each in sequence with their dossier card.
+ * The dossier `.exec-card` is rendered via React Portal into a host div that
+ * lives outside the transformed `.council-layer`, so absolute/viewport-relative
+ * positioning is not trapped by the parent's CSS transform.
  */
 const TravellingCouncil = forwardRef(function TravellingCouncil(
-  { groupRef, itemRefs, cardRefs, spotlightRefs },
+  { groupRef, itemRefs, cardRefs, spotlightRefs, cardHostRef },
   _ref
 ) {
+  // Trigger a re-render once the host ref is attached so createPortal
+  // has a valid DOM node on the second paint.
+  const [host, setHost] = useState(null);
+  useEffect(() => {
+    if (cardHostRef?.current) setHost(cardHostRef.current);
+  }, [cardHostRef]);
+
   return (
     <div
       className="council-layer"
@@ -57,19 +65,26 @@ const TravellingCouncil = forwardRef(function TravellingCouncil(
             />
           </div>
 
-          <div
-            className="exec-card"
-            ref={(el) => { if (cardRefs.current) cardRefs.current[i] = el; }}
-            style={{ "--sig": exec.signature }}
-          >
-            <div className="exec-card-index">
-              EXEC · {String(i + 1).padStart(2, "0")}
-            </div>
-            <div className="exec-card-name">{exec.name}</div>
-            <div className="exec-card-role">{exec.role}</div>
-            <div className="exec-card-domain">{exec.domain}</div>
-            <div className="exec-card-line" />
-          </div>
+          {/* Dossier card portaled to `.exec-card-host` (outside transformed parent).
+              Ref is still captured in cardRefs so the GSAP timeline animates
+              opacity/y identically. */}
+          {host && createPortal(
+            <div
+              className={`exec-card exec-card-${i}`}
+              ref={(el) => { if (cardRefs.current) cardRefs.current[i] = el; }}
+              style={{ "--sig": exec.signature }}
+              data-testid={`exec-card-${exec.id}`}
+            >
+              <div className="exec-card-index">
+                EXEC · {String(i + 1).padStart(2, "0")}
+              </div>
+              <div className="exec-card-name">{exec.name}</div>
+              <div className="exec-card-role">{exec.role}</div>
+              <div className="exec-card-domain">{exec.domain}</div>
+              <div className="exec-card-line" />
+            </div>,
+            host
+          )}
         </div>
       ))}
     </div>

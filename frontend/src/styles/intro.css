@@ -646,6 +646,17 @@
   }
 }
 
+/* Portal host for the executive dossier cards.
+   Lives inside `.intro-viewport` as a sibling of `.council-layer`, so the
+   cards escape the transformed council parent and can position themselves
+   relative to the 100vw × 100vh viewport container. */
+.exec-card-host {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
 /* ============================================================
    TRAVELLING COUNCIL — silhouettes from Scene 1 to terrace
    ============================================================ */
@@ -706,12 +717,14 @@
 
 .exec-card {
   position: absolute;
-  top: -2%;
+  top: 6vh;
   left: 50%;
-  transform: translateX(-50%);
-  min-width: 260px;
-  max-width: min(320px, calc(100vw - 48px));
+  transform: translate(-50%, 12px);
+  width: min(88vw, 340px);
+  max-width: 88vw;
+  min-width: 0;
   padding: 1.2rem 1.4rem 1.1rem;
+  box-sizing: border-box;
   background:
     linear-gradient(135deg, rgba(12, 18, 32, 0.82) 0%, rgba(6, 10, 20, 0.78) 100%);
   backdrop-filter: blur(20px) saturate(140%);
@@ -725,6 +738,7 @@
     0 0 40px color-mix(in srgb, var(--sig) 25%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
   opacity: 0;
+  pointer-events: none;
 }
 /* Corner accent brackets — premium dossier feel */
 .exec-card::before,
@@ -1021,7 +1035,10 @@
   .skip-intro { top: 0.8rem; right: 1rem; padding: 0.5rem 0.8rem; font-size: 0.55rem; }
   .replay-chapters { bottom: 1rem; padding: 0.7rem; }
   .replay-list { max-width: 90vw; }
-  .exec-card { min-width: 160px; padding: 0.7rem; }
+  .exec-card { padding: 0.8rem 1rem; }
+  .exec-card-name { font-size: 1.05rem; }
+  .exec-card-role { font-size: 0.58rem; letter-spacing: 0.28em; }
+  .exec-card-domain { font-size: 0.55rem; }
 }
 
 /* ============================================================
@@ -1142,84 +1159,7 @@
   }
 }
 
-/* Keep outer execs' dossier cards fully inside viewport */
-.council-exec.pos-0 .exec-card { left: auto; right: -60%; transform: translateX(0); }
-.council-exec.pos-1 .exec-card { left: auto; right: -30%; transform: translateX(0); }
-.council-exec.pos-3 .exec-card { left: -30%; right: auto; transform: translateX(0); }
-.council-exec.pos-4 .exec-card { left: -60%; right: auto; transform: translateX(0); }
-
-/* ============================================================
-   RESPONSIVE DOSSIER CARDS — never overflow viewport
-   ============================================================ */
-/* Tablet & below: park all cards at the top-center of the viewport,
-   detached from their exec's horizontal position. Prevents overflow entirely. */
-@media (max-width: 1100px) {
-  .council-exec .exec-card,
-  .council-exec.pos-0 .exec-card,
-  .council-exec.pos-1 .exec-card,
-  .council-exec.pos-3 .exec-card,
-  .council-exec.pos-4 .exec-card {
-    position: fixed;
-    top: 8vh;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    width: min(90vw, 340px);
-    min-width: 0;
-    max-width: 90vw;
-  }
-}
-
-/* Desktop safety clamp — even at large widths, outer cards use vw-based
-   offsets that scale, not fixed % of exec width which could still clip. */
-@media (min-width: 1101px) {
-  .council-exec.pos-0 .exec-card { left: 100%; right: auto; transform: translateX(0.5rem); }
-  .council-exec.pos-1 .exec-card { left: 100%; right: auto; transform: translateX(0.5rem); }
-  .council-exec.pos-3 .exec-card { left: auto; right: 100%; transform: translateX(-0.5rem); }
-  .council-exec.pos-4 .exec-card { left: auto; right: 100%; transform: translateX(-0.5rem); }
-}
-
-/* Small phones — extra compact card sizing */
-@media (max-width: 640px) {
-  .council-exec .exec-card { padding: 0.8rem 1rem; }
-  .exec-card-name { font-size: 1.05rem; }
-  .exec-card-role { font-size: 0.58rem; letter-spacing: 0.28em; }
-  .exec-card-domain { font-size: 0.55rem; }
-}
-
-/* Force mobile card centering — overrides desktop position rules */
-@media (max-width: 1100px) {
-  .council-exec.pos-0 .exec-card,
-  .council-exec.pos-1 .exec-card,
-  .council-exec.pos-2 .exec-card,
-  .council-exec.pos-3 .exec-card,
-  .council-exec.pos-4 .exec-card {
-    position: fixed !important;
-    top: 6vh !important;
-    left: 50% !important;
-    right: auto !important;
-    transform: translateX(-50%) !important;
-    width: min(88vw, 340px) !important;
-    max-width: 88vw !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-  }
-}
-
-@media (max-width: 1100px) {
-  .exec-card {
-    position: fixed !important;
-    top: 6vh !important;
-    left: 50% !important;
-    right: auto !important;
-    transform: translateX(-50%) !important;
-    width: min(88vw, 340px) !important;
-    max-width: 88vw !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-  }
-}
-@media(max-width:1100px){
-  .council-exec{transform:none !important;}
-  .exec-card{width:min(86vw,320px)!important;left:calc(50vw - min(43vw,160px))!important;transform:none!important;}
-}
+/* Portaled dossier cards are rendered inside `.exec-card-host` (a direct
+   child of `.intro-viewport`) — outside the transformed `.council-exec`
+   parent — so all responsive positioning is handled by the base `.exec-card`
+   rules above. No per-position overrides needed. */

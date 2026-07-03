@@ -39,6 +39,7 @@ export default function Intro() {
   const walkerRefs = useRef([]);
   const boardroomLogoRef = useRef(null);
   const boardroomPromptRef = useRef(null);
+  const cardHostRef = useRef(null);
   const timeRef = useRef(null);
   const lenisRef = useRef(null);
 
@@ -187,6 +188,7 @@ export default function Intro() {
           walkerRefs={walkerRefs}
           boardroomLogoRef={boardroomLogoRef}
           boardroomPromptRef={boardroomPromptRef}
+          cardHostRef={cardHostRef}
         />
       </div>
     </section>
