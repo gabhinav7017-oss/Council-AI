@@ -660,22 +660,21 @@
 
 .council-exec {
   position: absolute;
-  bottom: 0;
+  bottom: -6vh; /* extend below viewport so figures feel large & grounded */
   left: 50%;
-  width: 22vw;
-  min-width: 200px;
-  max-width: 340px;
-  height: 88vh;
+  width: 26vw;
+  min-width: 240px;
+  max-width: 400px;
+  height: 102vh; /* taller — commanding presence */
   transform: translateX(-50%);
   will-change: transform, opacity, filter;
 }
 
-/* Tight centre cluster — like the reference image (5 exec group photo) */
-.council-exec.pos-0 { left: 22%; z-index: 21; }
-.council-exec.pos-1 { left: 34%; z-index: 22; }
-.council-exec.pos-2 { left: 50%; z-index: 24; height: 92vh; } /* centre exec slightly taller */
-.council-exec.pos-3 { left: 66%; z-index: 22; }
-.council-exec.pos-4 { left: 78%; z-index: 21; }
+.council-exec.pos-0 { left: 20%; z-index: 21; }
+.council-exec.pos-1 { left: 33%; z-index: 22; }
+.council-exec.pos-2 { left: 50%; z-index: 24; height: 108vh; bottom: -8vh; }
+.council-exec.pos-3 { left: 67%; z-index: 22; }
+.council-exec.pos-4 { left: 80%; z-index: 21; }
 
 .exec-figure {
   position: absolute;
@@ -707,54 +706,83 @@
 
 .exec-card {
   position: absolute;
-  top: 8%;
+  top: -2%;
   left: 50%;
   transform: translateX(-50%);
-  min-width: 220px;
-  padding: 0.9rem 1.1rem;
-  background: rgba(6, 10, 20, 0.62);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-left: 1px solid var(--sig);
+  min-width: 280px;
+  max-width: 320px;
+  padding: 1.2rem 1.4rem 1.1rem;
+  background:
+    linear-gradient(135deg, rgba(12, 18, 32, 0.82) 0%, rgba(6, 10, 20, 0.78) 100%);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid color-mix(in srgb, var(--sig) 40%, rgba(255,255,255,0.08));
+  border-left: 2px solid var(--sig);
   color: #fff;
   font-family: "JetBrains Mono", monospace;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6),
-              -1px 0 24px color-mix(in srgb, var(--sig) 30%, transparent);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.7),
+    0 0 40px color-mix(in srgb, var(--sig) 25%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
   opacity: 0;
 }
+/* Corner accent brackets — premium dossier feel */
+.exec-card::before,
+.exec-card::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--sig);
+}
+.exec-card::before {
+  top: -1px; right: -1px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+.exec-card::after {
+  bottom: -1px; left: -1px;
+  border-bottom: 2px solid;
+  border-left: 2px solid;
+}
 .exec-card-index {
-  font-size: 0.55rem;
-  letter-spacing: 0.42em;
+  font-size: 0.58rem;
+  letter-spacing: 0.48em;
   color: var(--sig);
   text-transform: uppercase;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
 }
 .exec-card-name {
   font-family: "Unbounded", sans-serif;
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
   color: #fff;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.35rem;
 }
 .exec-card-role {
-  font-size: 0.62rem;
-  letter-spacing: 0.32em;
+  font-size: 0.66rem;
+  letter-spacing: 0.36em;
   text-transform: uppercase;
-  color: rgba(230, 240, 255, 0.7);
-  margin-bottom: 0.7rem;
+  color: color-mix(in srgb, var(--sig) 85%, #fff);
+  margin-bottom: 0.85rem;
+  font-weight: 500;
 }
 .exec-card-domain {
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
-  color: rgba(200, 220, 255, 0.5);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  color: rgba(210, 225, 245, 0.65);
+  line-height: 1.6;
 }
 .exec-card-line {
-  margin-top: 0.7rem;
-  height: 1px;
-  width: 100%;
+  margin-top: 0.9rem;
+  height: 2px;
+  width: 40%;
   background: linear-gradient(90deg, var(--sig), transparent);
-  opacity: 0.7;
+  opacity: 0.9;
+  border-radius: 1px;
 }
 
 /* ============================================================

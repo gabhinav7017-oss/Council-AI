@@ -121,19 +121,19 @@ export function buildIntroTimeline(refs) {
     },
   });
 
-  // ===== 00-22  Arrival on Shot_01, hero holds =============================
-  tl.to(shot01Ref.current, { scale: 1.32, duration: 22 }, 0);
-  tl.to(scrollHintRef.current, { opacity: 0, duration: 3 }, 6);
+  // ===== 00-12  Arrival on Shot_01 (shortened) ==============================
+  tl.to(shot01Ref.current, { scale: 1.25, duration: 12 }, 0);
+  tl.to(scrollHintRef.current, { opacity: 0, duration: 3 }, 4);
 
   // (Council silhouettes NO LONGER travel with the camera — introduced fresh at Shot_04)
 
-  // ===== 16-28  Cross-fade Shot_01 → Shot_02 (road) ========================
-  tl.to(shot01Ref.current, { opacity: 0, scale: 1.55, filter: "blur(6px)", duration: 12 }, 16);
-  tl.to(shot02Ref.current, { opacity: 1, scale: 1.05, duration: 12 }, 16);
+  // ===== 08-18  Cross-fade Shot_01 → Shot_02 (road) — earlier ==============
+  tl.to(shot01Ref.current, { opacity: 0, scale: 1.5, filter: "blur(6px)", duration: 10 }, 8);
+  tl.to(shot02Ref.current, { opacity: 1, scale: 1.05, duration: 10 }, 8);
 
-  if (eyebrow) tl.to(eyebrow, { opacity: 0, y: -8, duration: 6 }, 16);
-  if (title) tl.to(title, { opacity: 0, y: -20, scale: 0.98, duration: 8 }, 17);
-  if (tagline) tl.to(tagline, { opacity: 0, y: -8, duration: 6 }, 16);
+  if (eyebrow) tl.to(eyebrow, { opacity: 0, y: -8, duration: 5 }, 8);
+  if (title) tl.to(title, { opacity: 0, y: -20, scale: 0.98, duration: 6 }, 8);
+  if (tagline) tl.to(tagline, { opacity: 0, y: -8, duration: 5 }, 8);
 
   // ===== 28-38  Advance down road → Shot_04 (terrace) ======================
   tl.to(shot02Ref.current, { scale: 1.4, duration: 10 }, 28);
