@@ -81,3 +81,19 @@ frontend/src/
 - **P2** "Request an Audience" waitlist capture on final prompt
 - **P2** Reduced-motion 12-second auto-cut fallback path
 - **P2** OG / Twitter card renderer with outlined title
+
+## Changelog
+- **2026-02 · Portal fix for dossier cards** — `.exec-card` was overflowing
+  mobile viewports (375px) because its parent `.council-exec` has a CSS
+  `transform` that creates a containing block, trapping fixed/absolute
+  positioning. Fix: added a portal host `<div class="exec-card-host">`
+  as a direct child of `.intro-viewport` (sibling of `.council-layer`),
+  and used React `createPortal` inside `TravellingCouncil.jsx` to reparent
+  each dossier card there. Base CSS: `position:absolute; top:6vh; left:50%;
+  transform:translate(-50%, 12px); width:min(88vw, 340px)`. All `.council-exec.pos-N .exec-card`
+  overrides and mobile !important media-query hacks were removed. GSAP
+  timeline still animates via `execCardRefs` through the portal.
+  Verified by `testing_agent_v3_fork` iteration_9: all 5 cards land at
+  left=22.5, right=352.5 in a 375px viewport (PASS); centered on tablet
+  and desktop; GSAP opacity animation still fires (peak 0.7–1.0 sampled).
+
