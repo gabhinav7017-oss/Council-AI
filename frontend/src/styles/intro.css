@@ -963,3 +963,29 @@
   .replay-list { max-width: 90vw; }
   .exec-card { min-width: 160px; padding: 0.7rem; }
 }
+
+/* ============================================================
+   CHARACTER IMAGES — replace SVG silhouette with real portraits
+   ============================================================ */
+.exec-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  display: block;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.55));
+  /* Timeline modulates parent .council-exec filter (brightness/blur)
+     which cascades to this image, producing the dim→reveal transition. */
+}
+
+.walker-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  display: block;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.6));
+}
+
+/* Give walkers a bit more presence in the boardroom */
+.walker { width: 10vw; min-width: 110px; max-width: 170px; height: 28vh; }

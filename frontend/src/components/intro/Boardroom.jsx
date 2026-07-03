@@ -1,5 +1,4 @@
 import React, { forwardRef } from "react";
-import ExecSilhouette from "./ExecSilhouette";
 import { EXECUTIVES } from "./TravellingCouncil";
 import boardroomImg from "../../assets/interior/boardroom.png";
 
@@ -47,7 +46,12 @@ const Boardroom = forwardRef(function Boardroom(
               }}
               data-testid={`walker-${exec.id}`}
             >
-              <ExecSilhouette variant={exec.id} accent={exec.signature} />
+              <img
+                src={exec.img}
+                alt={`${exec.name} — ${exec.role}`}
+                draggable={false}
+                className="walker-img"
+              />
             </div>
           );
         })}
