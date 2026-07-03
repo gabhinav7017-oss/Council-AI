@@ -4,18 +4,19 @@ import boardroomImg from "../../assets/interior/boardroom.png";
 
 /**
  * Boardroom — final scene.
- * Uses the penthouse boardroom photograph. Five executive silhouettes
- * walk into frame and take their seats around the table.
- *
- * Seat positions are tuned to the perspective of the provided image
- * (long table receding to vanishing point, chairs on both sides).
+ * Seating arrangement based on user's reference image:
+ *   - CEO at head of table (far, front-facing, framed by the big screen)
+ *   - CFO seated left-mid, CRO seated right-mid
+ *   - CTO seated front-left, CMO seated front-right
+ * All five characters face the camera in a symmetric conference formation.
  */
 const SEATS = [
-  { side: "left",  x: 24,  y: 68, scale: 0.9 },
-  { side: "right", x: 76,  y: 68, scale: 0.9 },
-  { side: "left",  x: 32,  y: 78, scale: 1.05 },
-  { side: "right", x: 68,  y: 78, scale: 1.05 },
-  { side: "head",  x: 50,  y: 60, scale: 0.75 },
+  // [ceo, cto, cfo, cmo, cro]  — order matches EXECUTIVES export
+  { key: "ceo", x: 50, y: 40, scale: 0.55, side: "head"  },  // CEO — head of table
+  { key: "cto", x: 15, y: 78, scale: 1.15, side: "left"  },  // CTO — front-left
+  { key: "cfo", x: 30, y: 55, scale: 0.78, side: "left"  },  // CFO — mid-left
+  { key: "cmo", x: 85, y: 78, scale: 1.15, side: "right" },  // CMO — front-right
+  { key: "cro", x: 70, y: 55, scale: 0.78, side: "right" },  // CRO — mid-right
 ];
 
 const Boardroom = forwardRef(function Boardroom(
