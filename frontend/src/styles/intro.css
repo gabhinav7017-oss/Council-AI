@@ -1147,3 +1147,42 @@
 .council-exec.pos-1 .exec-card { left: auto; right: -30%; transform: translateX(0); }
 .council-exec.pos-3 .exec-card { left: -30%; right: auto; transform: translateX(0); }
 .council-exec.pos-4 .exec-card { left: -60%; right: auto; transform: translateX(0); }
+
+/* ============================================================
+   RESPONSIVE DOSSIER CARDS — never overflow viewport
+   ============================================================ */
+/* Tablet & below: park all cards at the top-center of the viewport,
+   detached from their exec's horizontal position. Prevents overflow entirely. */
+@media (max-width: 1100px) {
+  .council-exec .exec-card,
+  .council-exec.pos-0 .exec-card,
+  .council-exec.pos-1 .exec-card,
+  .council-exec.pos-3 .exec-card,
+  .council-exec.pos-4 .exec-card {
+    position: fixed;
+    top: 8vh;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(90vw, 340px);
+    min-width: 0;
+    max-width: 90vw;
+  }
+}
+
+/* Desktop safety clamp — even at large widths, outer cards use vw-based
+   offsets that scale, not fixed % of exec width which could still clip. */
+@media (min-width: 1101px) {
+  .council-exec.pos-0 .exec-card { left: 100%; right: auto; transform: translateX(0.5rem); }
+  .council-exec.pos-1 .exec-card { left: 100%; right: auto; transform: translateX(0.5rem); }
+  .council-exec.pos-3 .exec-card { left: auto; right: 100%; transform: translateX(-0.5rem); }
+  .council-exec.pos-4 .exec-card { left: auto; right: 100%; transform: translateX(-0.5rem); }
+}
+
+/* Small phones — extra compact card sizing */
+@media (max-width: 640px) {
+  .council-exec .exec-card { padding: 0.8rem 1rem; }
+  .exec-card-name { font-size: 1.05rem; }
+  .exec-card-role { font-size: 0.58rem; letter-spacing: 0.28em; }
+  .exec-card-domain { font-size: 0.55rem; }
+}
