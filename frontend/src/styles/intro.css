@@ -121,6 +121,13 @@
   padding: 0 8vw;
   color: #fff;
   pointer-events: none;
+  /* Shift hero content to the left so title doesn't overlap the building */
+  max-width: 58vw;
+}
+
+.hero-title[data-hero-title] {
+  /* Smaller than initial — leaves the building intact on the right */
+  font-size: clamp(2.8rem, 7.5vw, 7.5rem) !important;
 }
 
 /* Hero children start hidden — GSAP entrance reveals them */
@@ -650,21 +657,22 @@
 
 .council-exec {
   position: absolute;
-  bottom: 8vh;
+  bottom: 0;
   left: 50%;
-  width: 14vw;
-  min-width: 140px;
-  max-width: 220px;
-  height: 62vh;
+  width: 22vw;
+  min-width: 200px;
+  max-width: 340px;
+  height: 88vh;
   transform: translateX(-50%);
   will-change: transform, opacity, filter;
 }
 
-.council-exec.pos-0 { left: 28%; }
-.council-exec.pos-1 { left: 39%; }
-.council-exec.pos-2 { left: 50%; }
-.council-exec.pos-3 { left: 61%; }
-.council-exec.pos-4 { left: 72%; }
+/* Tight centre cluster — like the reference image (5 exec group photo) */
+.council-exec.pos-0 { left: 22%; z-index: 21; }
+.council-exec.pos-1 { left: 34%; z-index: 22; }
+.council-exec.pos-2 { left: 50%; z-index: 24; height: 92vh; } /* centre exec slightly taller */
+.council-exec.pos-3 { left: 66%; z-index: 22; }
+.council-exec.pos-4 { left: 78%; z-index: 21; }
 
 .exec-figure {
   position: absolute;

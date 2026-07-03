@@ -34,7 +34,6 @@ export function playIntroEntrance(refs) {
 
   const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
   tl.to(blackoutRef.current, { opacity: 0, duration: 2.2, ease: "power2.inOut" }, 0.2);
-  if (councilRef.current) tl.to(councilRef.current, { opacity: 1, duration: 2.4 }, 0.6);
   if (eyebrow) tl.to(eyebrow, { opacity: 1, y: 0, duration: 1.4 }, 1.0);
   if (title) tl.to(title, { opacity: 1, y: 0, duration: 1.8 }, 1.3);
   if (tagline) tl.to(tagline, { opacity: 1, y: 0, duration: 1.4 }, 1.9);
@@ -99,7 +98,7 @@ export function buildIntroTimeline(refs) {
   if (title) gsap.set(title, { opacity: 1, y: 0 });
   if (tagline) gsap.set(tagline, { opacity: 1, y: 0 });
   if (scrollHintRef.current) gsap.set(scrollHintRef.current, { opacity: 1, y: 0 });
-  if (councilRef.current) gsap.set(councilRef.current, { opacity: 1 });
+  if (councilRef.current) gsap.set(councilRef.current, { opacity: 0 });
 
   const letters = welcomeRef.current?.querySelectorAll("[data-letter]") || [];
   gsap.set(letters, { opacity: 0, y: 32 });
@@ -122,18 +121,11 @@ export function buildIntroTimeline(refs) {
     },
   });
 
-  // ===== 00-22  Arrival on Shot_01, hero holds, silhouettes drift ==========
+  // ===== 00-22  Arrival on Shot_01, hero holds =============================
   tl.to(shot01Ref.current, { scale: 1.32, duration: 22 }, 0);
   tl.to(scrollHintRef.current, { opacity: 0, duration: 3 }, 6);
 
-  // Silhouettes travel with camera — slight parallax (further items track more)
-  if (execItemRefs.current) {
-    execItemRefs.current.forEach((el, i) => {
-      if (!el) return;
-      const offset = (i - 2) * 40; // spread
-      tl.to(el, { x: offset * 0.6, y: -20, scale: 1.05, duration: 22 }, 0);
-    });
-  }
+  // (Council silhouettes NO LONGER travel with the camera — introduced fresh at Shot_04)
 
   // ===== 16-28  Cross-fade Shot_01 → Shot_02 (road) ========================
   tl.to(shot01Ref.current, { opacity: 0, scale: 1.55, filter: "blur(6px)", duration: 12 }, 16);
@@ -148,17 +140,17 @@ export function buildIntroTimeline(refs) {
   tl.to(shot02Ref.current, { opacity: 0, filter: "blur(6px)", duration: 6 }, 33);
   tl.to(shot04Ref.current, { opacity: 1, scale: 1.02, duration: 10 }, 30);
 
-  // Silhouettes settle to line up on terrace, brighten slightly
+  // Council layer fades IN as we arrive at the terrace — dramatic reveal
+  if (councilRef.current) tl.to(councilRef.current, { opacity: 1, duration: 6 }, 32);
+
+  // Executives already positioned centre-cluster via CSS — just brighten softly
   if (execItemRefs.current) {
     execItemRefs.current.forEach((el, i) => {
       if (!el) return;
       tl.to(el, {
-        x: (i - 2) * 220,
-        y: 30,
-        scale: 1,
-        filter: "brightness(0.55) blur(0.5px)",
-        duration: 8,
-      }, 30);
+        filter: "brightness(0.75) blur(0.3px)",
+        duration: 6,
+      }, 32);
     });
   }
 
