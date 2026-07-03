@@ -660,21 +660,21 @@
 
 .council-exec {
   position: absolute;
-  bottom: -6vh; /* extend below viewport so figures feel large & grounded */
+  bottom: -10vh;
   left: 50%;
-  width: 26vw;
-  min-width: 240px;
-  max-width: 400px;
-  height: 102vh; /* taller — commanding presence */
+  width: 30vw;
+  min-width: 260px;
+  max-width: 440px;
+  height: 118vh;
   transform: translateX(-50%);
   will-change: transform, opacity, filter;
 }
 
-.council-exec.pos-0 { left: 20%; z-index: 21; }
-.council-exec.pos-1 { left: 33%; z-index: 22; }
-.council-exec.pos-2 { left: 50%; z-index: 24; height: 108vh; bottom: -8vh; }
-.council-exec.pos-3 { left: 67%; z-index: 22; }
-.council-exec.pos-4 { left: 80%; z-index: 21; }
+.council-exec.pos-0 { left: 18%; z-index: 21; }
+.council-exec.pos-1 { left: 32%; z-index: 22; }
+.council-exec.pos-2 { left: 50%; z-index: 24; height: 126vh; bottom: -12vh; }
+.council-exec.pos-3 { left: 68%; z-index: 22; }
+.council-exec.pos-4 { left: 82%; z-index: 21; }
 
 .exec-figure {
   position: absolute;
@@ -1070,11 +1070,9 @@
   filter: blur(20px);
   mix-blend-mode: screen;
   opacity: 0;
-  animation: doorBurst 3.6s ease-out 0.4s forwards;
   pointer-events: none;
 }
-.doors[style*="opacity: 1"] .door-burst,
-.doors:not([style*="opacity: 0"]) .door-burst { animation-play-state: running; }
+/* Ambient burst is now driven by timeline via parent opacity — no CSS animation */
 
 @keyframes doorBurst {
   0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
