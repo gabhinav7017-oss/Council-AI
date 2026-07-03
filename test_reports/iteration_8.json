@@ -1,0 +1,25 @@
+{
+  "summary": "Iter 8 mobile card overflow fix VERIFIED FAILING. On mobile 375x812, only pos-0 card fits within viewport. Cards at pos-1, pos-2, pos-3, pos-4 overflow the right edge (right values 415, 482.5, 550, 602.5 vs vw=375). Desktop 1920x900 regression check passed — all 5 cards fit within viewport.",
+  "tested_scope": ["frontend"],
+  "passed": [
+    "Page loads at 375x812 without JS errors",
+    "Desktop 1920x900: all 5 exec cards remain within [0, 1920] (no regression)",
+    "Card pos-0 at 375px: left=32.5 right=362.5 OK"
+  ],
+  "failed": [
+    {
+      "area": "Mobile 375px .exec-card overflow (positions 1-4)",
+      "issue": "Cards still overflow the right viewport edge. Computed style shows position:fixed, cssLeft=130px (NOT the calc(50vw - min(43vw,160px))=27.5px from rule at intro.css:1224), cssWidth=330px (NOT min(86vw,320px)=320px from the same rule), cssTransform=matrix(1,0,0,1,-165,0)=translateX(-50%). Because a transformed ancestor (council-layer/viewport) still creates a new containing block, position:fixed behaves as absolute — so each card ends up at a different absolute x (32.5, 85, 152.5, 220, 272.5). Only the leftmost card fits. Additionally, the last @media rule (intro.css:1222-1225) that was supposed to override earlier rules is NOT winning at compute time (left resolves to 130px, not 27.5px), suggesting either the newer !important rule is being overridden by an earlier same-specificity rule via cascade order (unlikely — 1224 is later) or the served CSS bundle is stale/HMR did not include this fix.",
+      "evidence": "Measured after page reload with opacity forced to 1: card1 right=415, card2 right=482.5, card3 right=550, card4 right=602.5, all > vw=375. cssLeft uniformly 130px across all cards despite position:fixed, indicating a transformed ancestor is scoping fixed positioning to that ancestor's box.",
+      "priority": "HIGH"
+    }
+  ],
+  "action_items": [
+    "The mobile fix targeting only .council-exec is insufficient — a transformed ancestor higher up (likely .council-layer, .intro-viewport, or a GSAP-applied transform on the scroll container) still creates a containing block that reparents position:fixed elements.",
+    "Options: (a) also reset transform on all ancestors of .exec-card at max-width:1100px (e.g. .council-layer, .intro-viewport), or (b) render the mobile dossier card into a portal (document.body) so it escapes the transformed ancestor, or (c) drop position:fixed and use position:absolute with viewport-independent centering that accounts for the ancestor's absolute x.",
+    "Also investigate why rule at intro.css:1224 (later, same specificity, !important) is not overriding the earlier rule at 1213-1216 — computed cssLeft=130px and cssWidth=330px match the 1213-1216 rule, not the 1224 rule. Confirm the served CSS bundle contains the latest edit."
+  ],
+  "success_rate": {"backend": "n/a", "frontend": "20%"},
+  "retest_needed": true,
+  "full_testing_deferred": true
+}

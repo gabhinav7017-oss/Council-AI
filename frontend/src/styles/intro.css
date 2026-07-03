@@ -1219,3 +1219,7 @@
     box-sizing: border-box !important;
   }
 }
+@media(max-width:1100px){
+  .council-exec{transform:none !important;}
+  .exec-card{width:min(86vw,320px)!important;left:calc(50vw - min(43vw,160px))!important;transform:none!important;}
+}
