@@ -6,6 +6,7 @@ import LobbyScene from "./LobbyScene";
 import Boardroom from "./Boardroom";
 import WelcomeReveal from "./WelcomeReveal";
 import TravellingCouncil from "./TravellingCouncil";
+import SceneDescriptions from "./SceneDescriptions";
 
 import shot01 from "../../assets/backgrounds/Shot_01.webp";
 import shot02 from "../../assets/backgrounds/Shot_02.webp";
@@ -30,6 +31,7 @@ const IntroViewport = forwardRef(function IntroViewport(props, _ref) {
     councilRef, execItemRefs, execCardRefs, execSpotRefs,
     walkerRefs, boardroomLogoRef, boardroomPromptRef,
     cardHostRef,
+    sceneDescRefs,
   } = props;
 
   return (
@@ -92,6 +94,9 @@ const IntroViewport = forwardRef(function IntroViewport(props, _ref) {
       {/* Hero content */}
       <HeroContent ref={heroRef} />
       <ScrollIndicator ref={scrollHintRef} />
+
+      {/* Scene descriptions — project intro & workflow explanations */}
+      <SceneDescriptions refs={sceneDescRefs} />
 
       {/* Cinematic finish */}
       <div className="intro-grain" aria-hidden="true" />

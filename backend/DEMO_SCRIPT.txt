@@ -1,0 +1,81 @@
+================================================================================
+AI HEADQUARTERS — DEMO PRESENTATION SCRIPT
+================================================================================
+Duration: Approx. 5 Minutes
+Style: First-person narrative with explicit stage directions
+
+--------------------------------------------------------------------------------
+0:00 — Introduction
+--------------------------------------------------------------------------------
+[STAGE DIRECTION: Display the Cover Banner image or landing page on the screen. Stand facing the audience with a confident, professional posture.]
+
+"Hello everyone, and welcome to this demonstration of AI Headquarters—a multi-agent boardroom simulation designed to solve the critical problem of siloed corporate decision-making. 
+
+In traditional companies, strategic, financial, technical, and marketing choices are often made in isolation, leading to high risks and coordination failures. Today, I am excited to show you how we built a unified, secured, and automated executive committee using Google's Agent Development Kit (ADK) and the Model Context Protocol (MCP) to analyze and finalize business proposals in real time."
+
+--------------------------------------------------------------------------------
+0:30 — Existing Frontend
+--------------------------------------------------------------------------------
+[STAGE DIRECTION: Transition browser screen to the frontend running locally at http://127.0.0.1:3000. Hover cursor over the interactive UI elements.]
+
+"Here, we are looking at the existing React frontend. As you can see, we have preserved the original cinematic style with smooth animations. 
+
+We enhanced the visual state by connecting it to our backend, displaying real-time executive thinking bubbles, decision summaries, and workflow timeline tracking. This ensures that users see exactly which executive is current executing, which tools are being called, and the step-by-step consensus progress."
+
+--------------------------------------------------------------------------------
+1:00 — Backend Architecture
+--------------------------------------------------------------------------------
+[STAGE DIRECTION: Slide over to show the architecture diagram (assets/architecture_diagram.png) on the slide deck.]
+
+"Under the hood, the backend is built on Google's ADK. We have structured it cleanly with a FastAPI router that handles incoming client requests. 
+
+The core of our platform is the multi-agent graph containing five specialized executive personas: the CEO, CTO, CFO, CMO, and Chief Risk Advisor. The graph acts as the orchestration framework, storing the conversation state and letting executives collaborate, while an independent Model Context Protocol server handles local tools and database logs."
+
+--------------------------------------------------------------------------------
+1:45 — Executive Workflow
+--------------------------------------------------------------------------------
+[STAGE DIRECTION: Slide over to display the boardroom workflow diagram (assets/workflow_diagram.png) or point out the workflow nodes.]
+
+"Let's trace a typical workflow sequence. When a user submits a prompt, it enters the Security Checkpoint first. If validated, the CEO agent, Aura Vekkar, orchestrates the meeting. 
+
+The CEO delegates the prompt to the relevant experts—such as the CTO for technical systems, the CFO for capital forecasts, or the CMO for marketing campaigns. Once the experts complete their analyses, the Chief Risk Advisor audits the plan for compliance. Finally, the CEO synthesizes these plans into a single, cohesive brief."
+
+--------------------------------------------------------------------------------
+2:30 — Live Demonstration
+--------------------------------------------------------------------------------
+[STAGE DIRECTION: Open the browser to the local ADK Web Playground running at http://127.0.0.1:18081. In the input box, type the prompt: "Help me launch an AI-powered SaaS product" and hit send. Watch the live console logs and agent responses stream in.]
+
+"Let's see this in action. I will input: 'Help me launch an AI-powered SaaS product'. 
+
+Watch as the graph begins execution. First, the Security node logs the request. Then, the CEO reads the prompt, recognizes the scope, and sequentially invokes the CTO, CFO, and CMO. You can see the CTO calculating technical requirements, the CFO predicting cost structures, and the CMO outlining market personas. 
+
+All of these feeds are routed directly to the Chief Risk Advisor who assesses operational vulnerabilities, before the CEO compiles the final resolution. It is a fully coordinated, multi-turn boardroom execution in seconds."
+
+--------------------------------------------------------------------------------
+3:30 — Security
+--------------------------------------------------------------------------------
+[STAGE DIRECTION: Navigate the file browser to highlight backend/security/security.py or display a console log snippet of backend/data/audit_log.json.]
+
+"Security is a first-class citizen in AI Headquarters. All prompts must route through the Security Checkpoint node. 
+
+The checkpoint automatically redacts ten types of sensitive PII—including emails, credit cards, credentials, API keys, and phone numbers. It also blocks standard prompt injection overrides and classifies threat severity. Every event is saved to a secure JSON audit file, which sanitizes sensitive developer keys before saving."
+
+--------------------------------------------------------------------------------
+4:00 — MCP Server
+--------------------------------------------------------------------------------
+[STAGE DIRECTION: Open backend/mcp_server.py or draw attention to the MCP tools block in the slide deck.]
+
+"We leverage the Model Context Protocol to execute background functions over standard input/output. Our standalone MCP server exposes five specialized executive tools: `log_decision`, `search_technical_knowledge`, `calculate_financials`, `assess_risk`, and `evaluate_market`. 
+
+Importantly, we enforce strict role-based filters on the client sides so that executives only have access to their designated tools, avoiding privilege escalation."
+
+--------------------------------------------------------------------------------
+4:30 — Closing
+--------------------------------------------------------------------------------
+[STAGE DIRECTION: Return the visual display to the Cover Banner. Look directly at the audience with a smile.]
+
+"In conclusion, AI Headquarters demonstrates how Google ADK and MCP can transform complex multi-agent workflows into a secure, coordinated corporate brainstorming board. 
+
+In the future, we plan to scale this by adding persistent MongoDB session history and integrating more domain tools. 
+
+Thank you all for your time. I am open to any questions."

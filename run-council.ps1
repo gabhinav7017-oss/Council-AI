@@ -16,7 +16,10 @@ if (-not (Test-Path $backendDir)) {
 }
 
 $pythonExe = $null
-$venvPython = Join-Path $repoRoot '.venv\Scripts\python.exe'
+$venvPython = Join-Path $backendDir '.venv\Scripts\python.exe'
+if (-not (Test-Path $venvPython)) {
+    $venvPython = Join-Path $repoRoot '.venv\Scripts\python.exe'
+}
 if (Test-Path $venvPython) {
     $pythonExe = $venvPython
 } else {

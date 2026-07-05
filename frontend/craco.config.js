@@ -125,6 +125,16 @@ webpackConfig.devServer = (devServerConfig) => {
     };
   }
 
+  // Proxy API requests to the ADK backend (port 8001)
+  devServerConfig.proxy = [
+    {
+      context: ['/run', '/apps', '/list-apps', '/dev', '/a2a', '/feedback', '/version'],
+      target: 'http://127.0.0.1:8001',
+      changeOrigin: true,
+      ws: true,
+    },
+  ];
+
   return devServerConfig;
 };
 

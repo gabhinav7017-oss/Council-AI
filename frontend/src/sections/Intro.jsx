@@ -5,6 +5,7 @@ import gsap from "gsap";
 import IntroViewport from "../components/intro/IntroViewport";
 import { buildIntroTimeline, playIntroEntrance } from "../animations/introMasterTimeline";
 import { SkipIntroButton, ReplayChapters, CHAPTERS } from "../components/intro/Controls";
+import CouncilChat from "../components/intro/CouncilChat";
 import "../styles/intro.css";
 
 /**
@@ -42,9 +43,11 @@ export default function Intro() {
   const cardHostRef = useRef(null);
   const timeRef = useRef(null);
   const lenisRef = useRef(null);
+  const sceneDescRefs = useRef([]);
 
   const [progress, setProgress] = useState(0);
   const [showReplay, setShowReplay] = useState(false);
+  const [showChat, setShowChat] = useState(false);
 
   // Live HUD clock
   useEffect(() => {
@@ -133,6 +136,40 @@ export default function Intro() {
   // Reveal replay chapter UI when we reach the end
   useEffect(() => {
     setShowReplay(progress > 0.96);
+    setShowChat(progress > 0.96);
+  }, [progress]);
+
+  // Animate scene descriptions based on scroll progress
+  const SCENE_RANGES = [
+    { start: 0.01, peak: 0.08, end: 0.22 },   // arrival
+    { start: 0.24, peak: 0.35, end: 0.50 },   // council
+    { start: 0.50, peak: 0.58, end: 0.68 },   // entry
+    { start: 0.68, peak: 0.76, end: 0.84 },   // lobby
+    { start: 0.84, peak: 0.90, end: 0.96 },   // boardroom
+  ];
+  useEffect(() => {
+    if (!sceneDescRefs.current) return;
+    SCENE_RANGES.forEach((range, i) => {
+      const el = sceneDescRefs.current[i];
+      if (!el) return;
+      let opacity = 0;
+      let translateY = 20;
+      if (progress >= range.start && progress <= range.end) {
+        if (progress <= range.peak) {
+          // Fade in
+          const t = (progress - range.start) / (range.peak - range.start);
+          opacity = Math.min(1, t);
+          translateY = 20 * (1 - t);
+        } else {
+          // Fade out
+          const t = (progress - range.peak) / (range.end - range.peak);
+          opacity = Math.max(0, 1 - t);
+          translateY = -15 * t;
+        }
+      }
+      el.style.opacity = opacity;
+      el.style.transform = `translateX(-50%) translateY(${translateY}px)`;
+    });
   }, [progress]);
 
   // Compute current chapter for HUD
@@ -189,8 +226,12 @@ export default function Intro() {
           boardroomLogoRef={boardroomLogoRef}
           boardroomPromptRef={boardroomPromptRef}
           cardHostRef={cardHostRef}
+          sceneDescRefs={sceneDescRefs}
         />
       </div>
+
+      {/* Council Chat — appears after intro finishes */}
+      <CouncilChat visible={showChat} />
     </section>
   );
 }
