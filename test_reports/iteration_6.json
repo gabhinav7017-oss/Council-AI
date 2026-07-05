@@ -1,0 +1,25 @@
+{
+  "summary": "Retested COUNCIL-AI dossier cards for mobile (375x812) at scroll mults 5.4/5.8/6.0 and desktop (1920x900) at 5.8/6.0. Mobile overflow STILL PRESENT at mult=6.0. Desktop passes. No console errors.",
+  "tested_scope": ["frontend"],
+  "passed": [
+    "Desktop 1920x900 mult=6.0: exec-card left=1062, right=1335 (within [0,1920])",
+    "Desktop 1920x900 mult=5.8: no active card visible (no overflow to report)",
+    "Mobile 375x812 mults 5.4 and 5.8: no active .exec-card above opacity 0.1 threshold",
+    "No console errors on either viewport"
+  ],
+  "failed": [
+    {
+      "area": "Mobile CSS override scope",
+      "issue": "At 375x812 mult=6.0, the visible .exec-card has bounding rect left=134.25 right=480.75 width=346.5 — right (480.75) exceeds viewport width 375 by ~106px. Card is NOT centered (center=307.5 vs viewport center 187.5).",
+      "evidence": "page.evaluate on all .exec-card elements returned className='exec-card' ONLY (no pos-0..4 modifier). The new @media(max-width:1100px) block targets .exec-card.pos-N selectors with !important, so it does not match this base-state card. The override selector specificity/scope misses the actively displayed card at this scroll multiplier.",
+      "priority": "HIGH"
+    }
+  ],
+  "action_items": [
+    "The !important overrides are scoped to `.exec-card.pos-0..4` but the active card at scroll mult 6.0 on mobile has ONLY the `exec-card` class (no pos-N). Either (a) add a base `.exec-card` !important override inside the @media(max-width:1100px) block, or (b) verify why pos-N class isn't applied on mobile at this scroll position (JS logic may skip pos assignment on mobile viewports).",
+    "Recommended CSS: `@media (max-width:1100px) { .exec-card { left: 6vw !important; right: 6vw !important; width: 88vw !important; max-width: 88vw !important; box-sizing: border-box !important; transform: none !important; } }`"
+  ],
+  "success_rate": {"backend": "n/a", "frontend": "60%"},
+  "retest_needed": true,
+  "full_testing_deferred": true
+}

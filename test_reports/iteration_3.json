@@ -1,0 +1,33 @@
+{
+  "summary": "Iteration 3 frontend verification for two follow-up fixes: (1) taller executive figures in Chapter 2, (2) elimination of ghost-door overlay during lobby chapter. Both fixes verified via computed style checks and screenshots. All regression checks pass.",
+  "tested_scope": ["frontend"],
+  "passed": [
+    "BUG FIX #1 — At scroll mult 6.0 (Chapter 2), all 5 .council-exec elements measured height ~1115px (>1000px target on 900px viewport, ~124%). Centre CFO/pos-2 measured 1191px (~132vh, matching 126vh target with margin). All visible (opacity 0.55).",
+    "BUG FIX #2 — At all three lobby scroll points (mult 9.4/9.9/10.5 → 78%/82%/87%), [data-testid='doors'] computed styles are opacity:0 AND visibility:hidden. Children .door-burst (0/hidden), .door-particles (1/hidden), .door-seam (0/hidden) — all effectively invisible via visibility:hidden.",
+    "Regression: HUD chapter marker updates correctly (shows 'BOARDROOM' at final scroll).",
+    "Regression: Skip Intro and Replay Chapters buttons present and rendered at end of scroll.",
+    "Regression: Boardroom scene at mult 11.5 has opacity:1 visibility:visible; screenshot confirms baked-in executives visible in final boardroom image.",
+    "Zero console errors across full scroll traversal."
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "n/a", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "evidence": {
+    "exec_heights_px": {"exec-ceo": 1115, "exec-cto": 1115, "exec-cfo": 1191, "exec-cmo": 1115, "exec-cro": 1115},
+    "door_state_by_scroll": {
+      "78pct": {"opacity": "0", "visibility": "hidden"},
+      "82pct": {"opacity": "0", "visibility": "hidden"},
+      "87pct": {"opacity": "0", "visibility": "hidden"}
+    },
+    "screenshots": [
+      ".screenshots/execs_ch2.png",
+      ".screenshots/lobby_78pct.png",
+      ".screenshots/lobby_82pct.png",
+      ".screenshots/lobby_87pct.png",
+      ".screenshots/boardroom.png"
+    ]
+  },
+  "notes": "Lobby screenshots show some faint chapter-crossfade content but the .doors element itself and all its sub-parts (burst/particles/seam) are confirmed hidden by computed style — no door outline or burst glow visible in image."
+}

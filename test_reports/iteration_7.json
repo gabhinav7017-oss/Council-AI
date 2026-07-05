@@ -1,0 +1,31 @@
+{
+  "summary": "Iter 7 mobile card overflow verification. Desktop 1920x900 PASS at scroll mults 5.8 & 6.0. Mobile 375x812 FAILS: active .exec-card overflows viewport right edge at mults 5.8 (rect.right=428, vw=375, overflow +53px) and 6.0 (rect.right=477, overflow +102px). Root cause identified: parent .council-exec has a JS-driven CSS transform (from scroll animation), which creates a containing block for its position:fixed descendant. As a result, the CSS rule `position:fixed; left:50%; transform:translateX(-50%) !important` in intro.css is anchored to the transformed parent, not the viewport — so left:50% resolves relative to the parent's box, not 375px viewport width. The !important on transform is also being co-composed with the JS inline `transform: translate(-50%, 0%) translate3d(...)` making the additional translateX(-50%) effectively no-op relative to the wrong origin. No console errors. Screenshot confirms cards appear shifted right on mobile.",
+  "tested_scope": ["frontend"],
+  "passed": [
+    "Desktop 1920x900 mult=5.8: left=1072.5, right=1339.9, within viewport",
+    "Desktop 1920x900 mult=6.0: left=1062.0, right=1335.0, within viewport",
+    "No console errors during scroll on either viewport"
+  ],
+  "failed": [
+    {
+      "area": "Mobile 375x812 exec-card overflow (pos-3)",
+      "issue": "Active card at scroll mult 5.8 has rect.left=82 rect.right=428 (vw=375). Overflows right by 53px. Computed style: position:fixed, left:130px (not viewport-50%=187.5), width:330px. Inline transform from GSAP: translate(-50%,0%) translate3d(0,-9.15px,0). CSS !important rule not overriding effective position.",
+      "evidence": "getComputedStyle().left=130px on child with position:fixed indicates a transformed ancestor is acting as containing block. Parent .council-exec.pos-3 has its own transform applied by scroll animation, breaking position:fixed viewport anchoring.",
+      "priority": "HIGH"
+    },
+    {
+      "area": "Mobile 375x812 exec-card overflow (pos-4)",
+      "issue": "Active card at scroll mult 6.0 has rect.left=138 rect.right=477 (vw=375). Overflows right by 102px.",
+      "evidence": "Same underlying cause as pos-3 — parent transform creates containing block.",
+      "priority": "HIGH"
+    }
+  ],
+  "action_items": [
+    "The last two `@media (max-width:1100px)` blocks in /app/frontend/src/styles/intro.css cannot fix this via CSS alone because a transformed ancestor (.council-exec) becomes the containing block for position:fixed descendants. Options: (a) move .exec-card OUT of the transformed .council-exec parent in JSX so it is a sibling directly under <body> or a non-transformed container; (b) do not transform the .council-exec wrapper on mobile — instead animate an inner element; (c) on mobile, render the active card as a portal/teleport into a non-transformed container; (d) use position:fixed on an ancestor that is not transformed and use viewport units without left:50%, e.g., set left:calc(50vw - min(44vw,170px)) with no translate to avoid dependence on containing block.",
+    "Recommended quickest fix: use `left: 6vw; right: 6vw; width: auto; transform: none;` inside the mobile media query. That way width fills between 6vw and (100vw-6vw) regardless of containing block, but it still assumes the containing block is viewport-sized. If parent has transform AND is smaller than viewport, even this fails — must remove parent transform on mobile OR portal the card out.",
+    "Verify by checking transforms on .council-exec parents at mobile scroll positions; if any ancestor has non-none transform, that's the root cause."
+  ],
+  "success_rate": {"backend": "not tested", "frontend": "50% (desktop pass, mobile fail)"},
+  "retest_needed": true,
+  "full_testing_deferred": true
+}

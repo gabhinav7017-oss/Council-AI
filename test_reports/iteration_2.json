@@ -1,0 +1,28 @@
+{
+  "summary": "Verified boardroom image swap + walker overlay hiding + COUNCIL-AI logo materialization at chapter 5. New boardroom.png with 5 baked-in seated executives renders correctly; .boardroom-walkers has display:none and all 5 walker overlays (ceo/cto/cfo/cmo/cro) have 0x0 bounding boxes (no duplicate figures). COUNCIL-AI logo materializes with opacity 1 on the black wall-screen behind head-of-table exec. Regressions passed: skip-intro-button present, replay-chapters visible with all 5 chapters, hud-chapter shows 'BOARDROOM', no console errors captured.",
+  "tested_scope": ["frontend"],
+  "passed": [
+    "Boardroom image (new asset) renders with 5 seated executives baked in",
+    ".boardroom-walkers computed display === 'none' (inline style applied)",
+    "All 5 walker overlays (walker-ceo/cto/cfo/cmo/cro) have 0x0 bounding box — no duplicate character figures",
+    "boardroom-logo opacity reaches 1 at ~98% scroll (window.innerHeight*11.7)",
+    "boardroom-logo CSS 'top: 32%' applied (computed 245.75px on 768h viewport; centered via translate(-50%,-50%), visually anchored on black screen area of wall)",
+    "boardroom-logo text 'COUNCIL-AI' + subtitle 'THE COUNCIL IS CONVENED' visible",
+    "skip-intro-button present in DOM",
+    "replay-chapters container visible with is-visible class at boardroom scroll",
+    "hud-chapter renders 'BOARDROOM' label at final chapter",
+    "No console error/warning messages captured during scroll traversal"
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "n/a", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "evidence": {
+    "screenshot": "/app/test_reports/boardroom_final.png",
+    "walker_bboxes": "all 5 = 0x0",
+    "logo": {"opacity": 1, "top_style_computed": "245.75px (=32% viewport height via CSS top:32%)", "text": "COUNCIL-AI / THE COUNCIL IS CONVENED"},
+    "hud_chapter_text": "BOARDROOM",
+    "replay_chapters_className": "replay-chapters is-visible"
+  }
+}
