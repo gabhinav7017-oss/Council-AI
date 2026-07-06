@@ -1,4 +1,6 @@
 from typing import Any
+import asyncio
+import sys
 from google.adk.agents import Context, Agent
 from google.adk.apps import App
 from google.adk.workflow import Workflow, START, node
@@ -30,6 +32,23 @@ def get_content_text(content: Any) -> str:
                 texts.append(item)
         return "".join(texts)
     return str(content)
+
+async def run_node_with_retry(ctx: Context, agent: Agent, prompt: str, max_retries: int = 4, delay: float = 12.0) -> Any:
+    """Invokes ctx.run_node and retries with a backoff delay if a 429 rate limit error is hit."""
+    for attempt in range(max_retries):
+        try:
+            return await ctx.run_node(agent, prompt)
+        except Exception as e:
+            err_msg = str(e)
+            is_rate_limit = "429" in err_msg or "RESOURCE_EXHAUSTED" in err_msg or "rate limit" in err_msg.lower()
+            
+            if is_rate_limit and attempt < max_retries - 1:
+                print(f"Rate limit hit for agent '{agent.name}'. Retrying in {delay}s... (Attempt {attempt+1}/{max_retries})", file=sys.stderr)
+                await asyncio.sleep(delay)
+                # Double the delay for the next attempt (exponential backoff)
+                delay *= 1.5
+                continue
+            raise e
 
 @node(name="security_checkpoint", rerun_on_resume=True)
 async def security_checkpoint(ctx: Context, node_input: Any):
@@ -91,7 +110,7 @@ async def ceo_orchestrate(ctx: Context, node_input: Any):
         return
         
     # CEO orchestrates other executives using AgentTools
-    ceo_response = await ctx.run_node(ceo_agent, user_message)
+    ceo_response = await run_node_with_retry(ctx, ceo_agent, user_message)
     ceo_text = get_content_text(ceo_response)
     ctx.state["executive_responses"] = ceo_text
     
@@ -120,7 +139,7 @@ async def cra_review(ctx: Context, node_input: Any):
         f"Analyze these recommendations and provide a detailed risk, compliance, and security evaluation."
     )
     
-    cra_response = await ctx.run_node(cra_agent, prompt)
+    cra_response = await run_node_with_retry(ctx, cra_agent, prompt)
     cra_text = get_content_text(cra_response)
     ctx.state["risk_assessment"] = cra_text
     
@@ -157,7 +176,7 @@ async def ceo_finalize(ctx: Context, node_input: Any):
         f"Risk Review: {risk_assessment}\n"
     )
     
-    final_response = await ctx.run_node(ceo_agent, prompt)
+    final_response = await run_node_with_retry(ctx, ceo_agent, prompt)
     ctx.state["final_recommendation"] = get_content_text(final_response)
     
     # Final audit log entry for the decision
